@@ -30,7 +30,8 @@ env:
   UPSTREAM_REPO: MetaCubeX/mihomo
   BRANCH: Meta
   # gVisor is opt-in (with_gvisor), so it is simply not passed here.
-  BUILD_TAGS: "no_zerotier no_tailscale no_easytier"
+  # with_low_memory enables the low-memory buffer pool.
+  BUILD_TAGS: "no_zerotier no_tailscale no_easytier with_low_memory"
 
 jobs:
   sync:
