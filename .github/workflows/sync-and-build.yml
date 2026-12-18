@@ -31,7 +31,8 @@ env:
   BRANCH: Meta
   # gVisor is opt-in (with_gvisor), so it is simply not passed here.
   # with_low_memory enables the low-memory buffer pool.
-  BUILD_TAGS: "no_zerotier no_tailscale no_easytier with_low_memory"
+  # no_fake_tcp removes Hysteria FakeTCP support (Linux only).
+  BUILD_TAGS: "no_zerotier no_tailscale no_easytier no_fake_tcp with_low_memory"
 
 jobs:
   sync:
