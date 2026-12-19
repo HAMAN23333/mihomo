@@ -93,12 +93,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { goos: linux,   goarch: amd64, output: linux-amd64 }
-          - { goos: linux,   goarch: arm64, output: linux-arm64 }
-          - { goos: windows, goarch: amd64, output: windows-amd64 }
-          - { goos: windows, goarch: arm64, output: windows-arm64 }
-          - { goos: darwin,  goarch: amd64, output: darwin-amd64 }
-          - { goos: darwin,  goarch: arm64, output: darwin-arm64 }
+          # amd64 builds require x86-64-v3 (AVX2/BMI/FMA); -v1 is the baseline fallback.
+          - { goos: linux,   goarch: amd64, goamd64: v3, output: linux-amd64 }
+          - { goos: linux,   goarch: amd64, goamd64: v1, output: linux-amd64-v1 }
+          - { goos: linux,   goarch: arm64, goamd64: v1, output: linux-arm64 }
+          - { goos: windows, goarch: amd64, goamd64: v3, output: windows-amd64 }
+          - { goos: windows, goarch: amd64, goamd64: v1, output: windows-amd64-v1 }
+          - { goos: windows, goarch: arm64, goamd64: v1, output: windows-arm64 }
+          - { goos: darwin,  goarch: amd64, goamd64: v3, output: darwin-amd64 }
+          - { goos: darwin,  goarch: amd64, goamd64: v1, output: darwin-amd64-v1 }
+          - { goos: darwin,  goarch: arm64, goamd64: v1, output: darwin-arm64 }
     steps:
       - name: Checkout synced Meta
         uses: actions/checkout@v6
@@ -117,6 +121,7 @@ jobs:
         env:
           GOOS: ${{ matrix.goos }}
           GOARCH: ${{ matrix.goarch }}
+          GOAMD64: ${{ matrix.goamd64 }}
           CGO_ENABLED: "0"
         run: |
           set -euo pipefail
